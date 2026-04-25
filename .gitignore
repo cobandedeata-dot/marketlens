@@ -1,0 +1,39 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+marketlens_env/
+
+# ── IDEs / OS ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ── Data & databases ──────────────────────────────────────────────────────────
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.parquet
+
+# ── Reports — keep report_latest.html only ───────────────────────────────────
+reports/report_*.html
+reports/marketlens_report.html
+!reports/report_latest.html
+reports/archive/
+
+# ── Secrets & credentials ─────────────────────────────────────────────────────
+.env
+*.key
+credentials.json
+secrets/
+
+# ── Build / dist artefacts ────────────────────────────────────────────────────
+*.egg-info/
+dist/
+build/

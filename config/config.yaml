@@ -1,0 +1,54 @@
+database:
+  path: "data/marketlens.db"
+  raw_table: "raw_orders"        # kept for backward compat with existing modules
+  tables:
+    raw_orders: "raw_orders"
+    return_rate: "analysis_return_rate"
+    category_trend: "analysis_category_trend"
+    price_qty: "analysis_price_qty"
+
+report:
+  output_dir: "reports"
+  output_filename: "marketlens_report.html"
+  top_n_categories: 8
+  style:
+    color_revenue: "#1f4e79"
+    color_orders: "#9cb3c9"
+    color_cancelled: "#c0392b"
+    color_amazon: "#2c3e50"
+    color_merchant: "#e67e22"
+    font_family: "Inter, system-ui, sans-serif"
+
+ingestion:
+  source_path: "data/Amazon_Sale_Report.csv"
+  date_format: "%m-%d-%y"
+  encoding: "utf-8"
+
+logging:
+  level: "INFO"
+
+analysis:
+  excluded_categories: ["Dupatta"]
+  state_geo:
+    min_orders_per_state: 100
+    top_n_states: 20
+  fulfilment_quality:
+    min_orders_per_category: 500
+    top_n_categories: 6
+
+theme:
+  font_family: "Inter, sans-serif"
+  font_size_base: 13
+  colorway:
+    - "#2D2DFF"
+    - "#1A1A2E"
+    - "#6B7280"
+    - "#93C5FD"
+    - "#374151"
+    - "#BFDBFE"
+  paper_bgcolor: "#FFFFFF"
+  plot_bgcolor: "#F0F2F5"
+  grid_color: "#E2E8F0"
+  grid_width: 1
+  title_font_color: "#1A1A2E"
+  axis_color: "#6B7280"
